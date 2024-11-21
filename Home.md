@@ -25,16 +25,14 @@ To get started with crllm, follow these simple installation steps:
 - **ollama**: https://ollama.com/download 
 If you want to run the modells locally otherwise you will need the corresponding API keys for your provider
 
-
+### Install from PyPI
+```sh
+pipx install crllm
+```
 
 ### Install from GitHub
 ```sh
 pipx install git+https://github.com/lukasrump/crllm.git
-```
-
-### Install from PyPI
-```sh
-pipx install crllm
 ```
 
 ## 🌐 Configuration
@@ -62,7 +60,7 @@ This TOML configuration file is splitted in four main sections:
 - **git_compare**: Reviews the difference between the current git branch and the `git_main_branch`
 
 ### [model]
-The model settings depend on the provider. The model settings are the same as those of the [LangChain](https://python.langchain.com/docs/integrations/chat/) ChatModels. Per default crllm tries to use a locally installed ollama instance with llama3.1.
+The model settings depend on the provider. The model settings are the same as those of the [LangChain](https://python.langchain.com/docs/integrations/chat/) ChatModels. Per default crllm tries to use a locally installed ollama instance with qwen2.5-coder:32b.
 
 #### Ollama Local Setup
 - **`model`**: Specifies the model to use, e.g `"llama3.1"`. Make sure that you pulled that model before you use it.
@@ -101,7 +99,7 @@ CRLLM is designed to be easy to use right from your terminal. Below are some exa
 
 To perform a code review for a file or GIT repository run:
 ```sh
-crllm path/to/your/codefile.py
+crllm path/to/your/repo/or/file
 ```
 
 ### Enabling RAG Support
